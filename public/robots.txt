@@ -1,20 +1,4 @@
-# Robots.txt para Binder Web
-# Permite el crawling de contenido principal y bloquea páginas de test
-
 User-agent: *
 Allow: /
 
-# Bloquear páginas de test y desarrollo
-Disallow: /test/
-Disallow: /gentle-waves
-Disallow: /canyon-flows
-Disallow: /flow-pattern
-Disallow: /docs/
-Disallow: /hito2/
-
-# Sitemap
-Sitemap: https://binder.la/sitemap.xml
-
-
-
-
+Sitemap: https://www.binder.la/sitemap.xml

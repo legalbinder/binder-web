@@ -40,20 +40,14 @@
   font-weight: 500;
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .breadcrumbs-link {
-    color: var(--color-text-secondary-dark, #aaa);
-  }
-
-  .breadcrumbs-separator {
-    color: var(--color-text-tertiary-dark, #666);
-  }
-
-  .breadcrumbs-current {
-    color: var(--color-text-dark, #fff);
-  }
+[data-theme="dark"] .breadcrumbs-link {
+  color: #ccc;
 }
 
+[data-theme="dark"] .breadcrumbs-separator {
+  color: #aaa;
+}
 
-
+[data-theme="dark"] .breadcrumbs-current {
+  color: var(--fg);
+}

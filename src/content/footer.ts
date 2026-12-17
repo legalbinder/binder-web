@@ -22,7 +22,8 @@ export const footerContent = {
       title: "Plataforma",
       links: [
         { label: "Por qué Binder", href: "#porquebinder" },
-        { label: "Funcionalidades", href: "#soluciones" },
+        { label: "Funcionalidades", href: "#funcionalidades" },
+        { label: "Soluciones", href: "#soluciones" },
         { label: "Diagnóstico legal", href: "/diagnostico-legal-ops-formulario-inicio" },
         { label: "Contacto", href: "#contacto" },
       ],

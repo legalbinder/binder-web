@@ -2,29 +2,27 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      // If there's a hash, scroll to that element after a short delay
-      setTimeout(() => {
-        const element = document.querySelector(hash);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    } else {
-      // Scroll to top instantly when route changes (no smooth scroll to avoid visible scroll animation)
+    if (!hash) {
       window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
     }
-  }, [pathname, hash]);
+
+    // Older links used #apps for the solutions section on the home page.
+    const id = pathname === '/' && hash === '#apps' ? 'soluciones' : hash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      if (target.matches('section[tabindex]')) target.focus({ preventScroll: true });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
   return null;
 };
-
-
-
-
-
-
-

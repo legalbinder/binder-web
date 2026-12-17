@@ -406,7 +406,7 @@ Hay 8 formularios funcionales en la web. El diagnostico envia 2 llamados al webh
 | Caso de uso Gestion de Tiempo y Facturacion | `/casos-uso/gestion-tiempo-facturacion` | `formulario-caso-tally` |
 | Diagnostico Legal Ops - inicio | `/diagnostico-legal-ops-formulario-inicio` | `Diagnóstico-inicio` |
 | Diagnostico Legal Ops - resultado final | `/diagnostico-legal-ops-formulario-inicio` | `diagnostico-legal-ops` |
-| Registro de evento | `/eventos/:slug` | `registro-evento` |
+| Registro de evento (plantilla inactiva) | Sin ruta pública | `registro-evento` |
 | Libro de reclamaciones | `/legal/reclamaciones` | `libro-reclamaciones` |
 
 ## Indice de claves comunes

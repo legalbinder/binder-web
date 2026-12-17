@@ -256,6 +256,13 @@ button {
   transform: translateY(0);
 }
 
+/* Anchor alignment must not include the entrance animation's translation. */
+section.scroll-animate:is(:target, :focus) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .scroll-animate {

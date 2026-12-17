@@ -9,6 +9,27 @@
       "source": "/diagnostico-legal-ops",
       "destination": "/diagnostico-legal-ops-formulario-inicio",
       "permanent": true
+    },
+    {
+      "source": "/porquebinder",
+      "destination": "/#porquebinder",
+      "permanent": true
+    },
+    {
+      "source": "/funcionalidades",
+      "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "binder.la"
+        }
+      ],
+      "destination": "https://www.binder.la/:path*",
+      "permanent": true
     }
   ],
   "headers": [
@@ -20,70 +41,6 @@
           "value": "noindex, nofollow"
         }
       ]
-    },
-    {
-      "source": "/eventos/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/docs/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/hito2/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/test/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/gentle-waves",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/canyon-flows",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/flow-pattern",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
     }
   ]
 }
-

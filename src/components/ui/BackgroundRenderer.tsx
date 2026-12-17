@@ -23,14 +23,6 @@ export const BackgroundRenderer = () => {
           <source src="/videos/videobackground.mp4" type="video/mp4" />
         </video>
       )}
-
-      {/*
-        Temporalmente desactivado: fondos animados previos.
-        <GentleWaves accentColor={accentColor} />
-        <CanyonMultiLayerFlows accentColor={accentColor} />
-        <FlowingPattern accentColor={accentColor} />
-        <AntigravityHero asBackground={true} />
-      */}
     </div>
   );
 };

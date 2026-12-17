@@ -113,15 +113,17 @@ export const Solutions = () => {
   };
 
   return (
-    <section 
-      id="soluciones" 
+    <section
+      id="funcionalidades"
+      aria-labelledby="funcionalidades-title"
+      tabIndex={-1}
       ref={elementRef as React.RefObject<HTMLElement>}
       className={`solutions-section scroll-animate ${isVisible ? 'visible' : ''}`}
     >
       <div className="solutions-background"></div>
       
       <div className="container-wide">
-        <h2 className="solutions-main-title">{mainTitle}</h2>
+        <h2 id="funcionalidades-title" className="solutions-main-title">{mainTitle}</h2>
 
         {/* Desktop: Tabs Navigation */}
         {!isMobile && (

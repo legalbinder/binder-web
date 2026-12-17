@@ -1,9 +1,11 @@
+import { Link, useLocation } from 'react-router-dom';
 import { footerContent } from '../../content/footer';
 import { homeContent } from '../../content/home';
 import './Footer.css';
 
 export const Footer = () => {
   const { columns, socialLinks, legalNote } = footerContent;
+  const { pathname, search } = useLocation();
 
   const isExternalLink = (href: string) => {
     return href.startsWith('http') || href.startsWith('https');
@@ -11,17 +13,6 @@ export const Footer = () => {
 
   const isHashLink = (href: string) => {
     return href.startsWith('#');
-  };
-
-  const handleHashLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      // If element not found, navigate to home with hash
-      window.location.href = `/${href}`;
-    }
   };
 
   const handleInternalLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -57,7 +48,9 @@ export const Footer = () => {
                     } else if (isHashLink(link.href)) {
                       return (
                         <li key={linkIndex}>
-                          <a href={link.href} onClick={(e) => handleHashLinkClick(e, link.href)}>{link.label}</a>
+                          <Link to={pathname === '/' ? { search, hash: link.href } : `/${link.href}`}>
+                            {link.label}
+                          </Link>
                         </li>
                       );
                     } else {

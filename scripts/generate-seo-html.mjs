@@ -135,7 +135,7 @@ function pageSchema(page) {
       name: 'Binder',
       url: siteUrl,
     },
-    dateModified: lastModified,
+    dateModified: page.modifiedAt ?? lastModified,
   };
 }
 
@@ -157,7 +157,7 @@ function escapeHtml(value = '') {
 }
 
 function jsonLd(schema) {
-  return `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
+  return `<script type="application/ld+json" data-rh="true">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
 }
 
 function stripSeoTags(head) {
@@ -233,7 +233,9 @@ function buildHead(page, baseHead) {
     ${buildSchemas(page).map(jsonLd).join('\n    ')}
 `;
 
-  return head.replace(/(<meta\s+name=["']viewport["'][^>]*>\s*)/i, `$1${seoBlock}`);
+  // Let Helmet replace the static metadata during client-side navigation.
+  const managedHead = seoBlock.replace(/<(link|meta)\b/g, '<$1 data-rh="true"');
+  return head.replace(/(<meta\s+name=["']viewport["'][^>]*>\s*)/i, `$1${managedHead}`);
 }
 
 function buildFallback(page) {
@@ -305,7 +307,7 @@ function buildSitemap() {
     .map(
       (page) => `  <url>
     <loc>${absoluteUrl(page.path)}</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${page.modifiedAt ?? lastModified}</lastmod>
     <changefreq>${page.changefreq ?? 'monthly'}</changefreq>
     <priority>${page.priority ?? '0.5'}</priority>
   </url>`,

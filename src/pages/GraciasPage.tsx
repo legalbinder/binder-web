@@ -11,8 +11,7 @@ import './GraciasPage.css';
 
 export const GraciasPage = () => {
   const navigate = useNavigate();
-  const [submissionData, setSubmissionData] = useState<FormSubmissionData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [submissionData] = useState<FormSubmissionData | null>(readFormSubmission);
   const pageHead = (
     <PageHead
       title="Gracias por contactarnos | Binder"
@@ -23,35 +22,17 @@ export const GraciasPage = () => {
   );
 
   useEffect(() => {
-    const storedSubmission = readFormSubmission();
-
-    if (storedSubmission) {
-      setSubmissionData(storedSubmission);
+    if (submissionData) {
       clearFormSubmission();
-    } else {
-      setTimeout(() => {
-        navigate('/');
-      }, 2000);
+      return;
     }
 
-    setIsLoading(false);
-  }, [navigate]);
-
-  if (isLoading) {
-    return (
-      <>
-        {pageHead}
-        <InternalPage title="Cargando...">
-          <div className="gracias-container">
-            <div className="gracias-loading">Cargando...</div>
-          </div>
-        </InternalPage>
-      </>
-    );
-  }
+    const timer = window.setTimeout(() => navigate('/', { replace: true }), 2000);
+    return () => window.clearTimeout(timer);
+  }, [navigate, submissionData]);
 
   if (!submissionData) {
-    return null;
+    return pageHead;
   }
 
   return (

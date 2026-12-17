@@ -23,14 +23,16 @@ export const Apps = () => {
   });
 
   return (
-    <section 
-      id="apps" 
+    <section
+      id="soluciones"
+      aria-labelledby="soluciones-title"
+      tabIndex={-1}
       ref={elementRef as React.RefObject<HTMLElement>}
       className={`apps-section scroll-animate ${isVisible ? 'visible' : ''}`}
     >
       <div className="container-wide">
         <div className="apps-header">
-          <h2 className="apps-title">{mainTitle}</h2>
+          <h2 id="soluciones-title" className="apps-title">{mainTitle}</h2>
           <p className="apps-subtitle">{subtitle}</p>
         </div>
 
@@ -62,7 +64,7 @@ export const Apps = () => {
               <p className="app-description">{app.description}</p>
 
               <Link to={app.link} className="app-link">
-                Ver más
+                Ver {app.name}
               </Link>
             </div>
           ))}

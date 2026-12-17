@@ -1,10 +1,11 @@
 {
-  "siteUrl": "https://binder.la",
+  "siteUrl": "https://www.binder.la",
   "defaultOgImage": "/metatag.jpeg",
   "lastModified": "2026-06-01",
   "routes": [
     {
       "path": "/",
+      "modifiedAt": "2026-12-17",
       "title": "Binder - Plataforma Legal con IA | CLM y Legal Ops",
       "description": "Binder centraliza, automatiza y analiza la gestión legal con IA. CLM, gestión de procesos y expediente digital para áreas legales corporativas.",
       "h1": "Plataforma legal con IA para equipos legales",
@@ -17,20 +18,11 @@
       "links": [
         { "href": "/casos-uso/clm", "text": "CLM con IA" },
         { "href": "/casos-uso/gestion-procesos", "text": "Gestión de procesos" },
+        { "href": "/casos-uso/expediente-digital", "text": "Expediente digital y mesa de partes" },
+        { "href": "/soluciones", "text": "Soluciones para equipos legales" },
         { "href": "/casos-uso/gestion-tiempo-facturacion", "text": "Tally: gestión de tiempo y facturación" },
         { "href": "/diagnostico-legal-ops-formulario-inicio", "text": "Diagnóstico Legal Ops" },
         { "href": "/prensa", "text": "Prensa" }
-      ]
-    },
-    {
-      "path": "/porquebinder",
-      "title": "Por qué Binder - Solución para Equipos Legales",
-      "description": "Descubre por qué Binder es la mejor solución para equipos legales. Centraliza, automatiza y da visibilidad a toda tu gestión legal con IA.",
-      "h1": "Por qué Binder",
-      "priority": "0.8",
-      "changefreq": "monthly",
-      "paragraphs": [
-        "Binder ayuda a transformar la operación legal con orden, visibilidad, automatización e inteligencia aplicada al trabajo jurídico."
       ]
     },
     {
@@ -45,36 +37,23 @@
       ]
     },
     {
-      "path": "/funcionalidades",
-      "title": "Funcionalidades - Plataforma Legal Binder",
-      "description": "Funcionalidades de Binder: gestión de contratos con IA, gestión de casos, mesa de partes digital y cumplimiento normativo para equipos legales.",
-      "h1": "Funcionalidades de Binder",
-      "priority": "0.8",
-      "changefreq": "monthly",
-      "paragraphs": [
-        "Gestión de contratos, expedientes digitales, automatización de procesos, alertas, firmas y analítica legal en una sola plataforma."
-      ]
-    },
-    {
       "path": "/soluciones",
-      "title": "Soluciones - Plataforma Legal Binder | CLM, Gestión de Procesos, Expediente Digital",
-      "description": "Binder ofrece soluciones especializadas: CLM con IA, gestión de procesos legales, expediente digital y mesa de partes para áreas legales corporativas.",
-      "h1": "Soluciones legales con IA",
+      "modifiedAt": "2026-12-17",
+      "title": "Soluciones para equipos legales y estudios de abogados | Binder",
+      "description": "Explora cómo usar Binder para gestionar contratos con IA, seguir procesos legales, atender solicitudes por mesa de partes y facturar horas por caso.",
+      "h1": "Soluciones para equipos legales",
       "priority": "0.8",
       "changefreq": "monthly",
       "paragraphs": [
-        "Soluciones para CLM, gestión de procesos, expediente digital y operación legal corporativa con trazabilidad completa."
-      ]
-    },
-    {
-      "path": "/testimonios",
-      "title": "Testimonios - Clientes Binder | Casos de Éxito",
-      "description": "Descubre cómo Binder ha transformado la gestión legal de empresas como Laive, Grupo EFE y Rodman & Asociados. Testimonios reales de clientes.",
-      "h1": "Testimonios de clientes",
-      "priority": "0.7",
-      "changefreq": "monthly",
-      "paragraphs": [
-        "Casos y testimonios de equipos legales que modernizan su operación con Binder."
+        "Con Deals puedes revisar versiones de un contrato y enviar la versión aprobada a firma electrónica. Cases reúne expedientes y alertas de plazos judiciales y administrativos.",
+        "Archive recibe documentos y solicitudes por mesa de partes y permite asignar responsables. Tally reúne horas, tarifas y gastos para facturar por cliente o caso."
+      ],
+      "links": [
+        { "href": "/casos-uso/clm", "text": "Deals · Gestión de contratos con IA" },
+        { "href": "/casos-uso/gestion-procesos", "text": "Cases · Gestión de procesos legales" },
+        { "href": "/casos-uso/expediente-digital", "text": "Archive · Expediente digital y mesa de partes" },
+        { "href": "/casos-uso/gestion-tiempo-facturacion", "text": "Tally · Gestión de tiempo y facturación" },
+        { "href": "/#contacto", "text": "Solicitar una demo de Binder" }
       ]
     },
     {
@@ -286,96 +265,6 @@
       "h1": "Gracias por contactarnos",
       "robots": "noindex, nofollow",
       "paragraphs": ["Esta página confirma la recepción de formularios y no debe indexarse."]
-    },
-    {
-      "path": "/eventos/webinar-legalops-binder-niubox",
-      "title": "De lo reactivo al control - Binder x Niubox | Webinar",
-      "description": "Webinar gratuito: cómo preparar tu área legal para un negocio que ya no espera. Binder y Niubox. 15 de abril de 2026.",
-      "h1": "De lo reactivo al control",
-      "robots": "noindex, follow",
-      "paragraphs": ["Webinar pasado de Binder y Niubox sobre madurez operativa, trazabilidad y eficiencia legal."],
-      "event": {
-        "name": "De lo reactivo al control - Binder x Niubox",
-        "startDate": "2026-04-15T11:00:00-05:00",
-        "status": "https://schema.org/EventCompleted"
-      }
-    },
-    {
-      "path": "/gentle-waves",
-      "title": "Página interna no indexable | Binder",
-      "description": "Ruta visual interna de Binder.",
-      "h1": "Ruta interna",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/canyon-flows",
-      "title": "Página interna no indexable | Binder",
-      "description": "Ruta visual interna de Binder.",
-      "h1": "Ruta interna",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/flow-pattern",
-      "title": "Página interna no indexable | Binder",
-      "description": "Ruta visual interna de Binder.",
-      "h1": "Ruta interna",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/test/antigravity",
-      "title": "Página de prueba no indexable | Binder",
-      "description": "Ruta de prueba interna de Binder.",
-      "h1": "Ruta de prueba",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/docs/prep-reunion-oka-ciberseguridad",
-      "title": "Documento interno no indexable | Binder",
-      "description": "Documento interno de Binder.",
-      "h1": "Documento interno",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos",
-      "title": "Anexos internos no indexables | Binder",
-      "description": "Anexos internos de Binder.",
-      "h1": "Anexos internos",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos/onboarding/anexo-1",
-      "title": "Anexo 1 no indexable | Binder",
-      "description": "Anexo interno 1 de Binder.",
-      "h1": "Anexo 1",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos/onboarding/anexo-2",
-      "title": "Anexo 2 no indexable | Binder",
-      "description": "Anexo interno 2 de Binder.",
-      "h1": "Anexo 2",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos/onboarding/anexo-3",
-      "title": "Anexo 3 no indexable | Binder",
-      "description": "Anexo interno 3 de Binder.",
-      "h1": "Anexo 3",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos/onboarding/anexo-4",
-      "title": "Anexo 4 no indexable | Binder",
-      "description": "Anexo interno 4 de Binder.",
-      "h1": "Anexo 4",
-      "robots": "noindex, nofollow"
-    },
-    {
-      "path": "/hito2/anexos/onboarding/anexo-5",
-      "title": "Anexo 5 no indexable | Binder",
-      "description": "Anexo interno 5 de Binder.",
-      "h1": "Anexo 5",
-      "robots": "noindex, nofollow"
     }
   ]
 }

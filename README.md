@@ -1,6 +1,6 @@
 # Binder Web
 
-Sitio web comercial de Binder construido con React, TypeScript y Vite. La app funciona como React SPA en navegador, pero el build genera HTML SEO estatico para las rutas publicas principales en Vercel. Cubre landing principal, paginas comerciales, casos de uso, prensa, eventos, diagnostico Legal Ops, formularios de captacion y paginas legales.
+Sitio web comercial de Binder construido con React, TypeScript y Vite. La app funciona como React SPA en navegador, pero el build genera HTML SEO estatico para las rutas publicas principales en Vercel. Cubre landing principal, paginas comerciales, casos de uso, prensa, diagnostico Legal Ops, formularios de captacion y paginas legales.
 
 ## Stack
 
@@ -21,6 +21,7 @@ pnpm install
 pnpm dev
 pnpm lint
 pnpm build
+pnpm check:site
 pnpm preview
 ```
 
@@ -30,10 +31,10 @@ pnpm preview
 
 - Las rutas comerciales, casos de uso, prensa y legales tienen canonical propio y metadata dedicada.
 - Las historias de prensa se publican como paginas indexables independientes con `Article`, `BreadcrumbList`, Open Graph y Twitter Card.
-- `/gracias`, rutas internas, pruebas, docs internos y eventos pasados usan `noindex` mediante metadata y/o `X-Robots-Tag`.
-- `vercel.json` usa redirects reales para rutas legacy (`/cases`, `/diagnostico-legal-ops`) y evita el rewrite global que convertia rutas inexistentes en soft 404.
-- `public/sitemap.xml` lista solo las rutas que deben indexarse.
-- `public/robots.txt` bloquea rutas de prueba/desarrollo y apunta al sitemap de produccion.
+- El origen canónico es `https://www.binder.la`. El generador publica el sitemap con las páginas indexables de `src/config/seo-routes.json`. Los enlaces anteriores se resuelven en `vercel.json` y en el router de React.
+- La confirmación `/gracias` y la página de error `404.html` llevan `noindex`. Las páginas retiradas sin reemplazo devuelven 404. El enlace del webinar finalizado devuelve 410 mediante `middleware.js` en Vercel.
+- La navegación en portada usa `#porquebinder`, `#funcionalidades`, `#soluciones` y `#contacto`. El enlace anterior `#apps` sigue llevando a Soluciones. Los enlaces antiguos a `#soluciones` ahora muestran las cuatro soluciones.
+- Si el dominio raíz tiene una redirección configurada en el panel de Vercel, comprobar que sea permanente y conserve la ruta y los parámetros. Si se cambia de alojamiento, hay que reproducir estas reglas de servidor y el código HTTP de las páginas de error.
 
 ## Variables de entorno
 
@@ -56,11 +57,10 @@ VITE_LINKEDIN_PARTNER_ID=
 | Ruta | Vista | Descripcion resumida |
 | --- | --- | --- |
 | `/` | Landing principal | Home comercial con propuesta de valor, razones para usar Binder, soluciones, apps y formulario de contacto. |
-| `/porquebinder` | Por que Binder | Pagina interna sobre beneficios, centralizacion, automatizacion y visibilidad para equipos legales. |
+| `/porquebinder` | Redirect | Redirección permanente a `/#porquebinder`. |
 | `/sobrebinder` | Sobre Binder | Presentacion de la empresa, enfoque, mision y vision de producto. |
-| `/funcionalidades` | Funcionalidades | Resumen de capacidades de la plataforma: contratos, procesos, expediente digital, IA y gestion legal. |
-| `/soluciones` | Soluciones | Vista general de soluciones Binder por necesidad operativa legal. |
-| `/testimonios` | Testimonios | Casos y referencias de clientes. |
+| `/funcionalidades` | Redirect | Redirección permanente a `/soluciones`. |
+| `/soluciones` | Soluciones | Casos de uso para Deals, Cases, Archive y Tally con acceso al formulario de demo. |
 | `/prensa` | Prensa | Índice de historias y cobertura de medios sobre Binder. |
 | `/prensa/:slug` | Historia de prensa | Página individual indexable para cada cobertura o investigación. |
 | `/gracias` | Gracias | Confirmacion posterior a formularios que usa datos guardados en `sessionStorage`. |
@@ -71,7 +71,6 @@ VITE_LINKEDIN_PARTNER_ID=
 | `/casos-uso/expediente-digital` | Expediente digital | Landing para mesa de partes online, expediente digital y trazabilidad documental. |
 | `/casos-uso/gestion-tiempo-facturacion` | Gestion de tiempo y facturacion | Landing Tally para estudios legales: registro de horas, tarifas, facturacion, cobranza, gastos y visibilidad de rentabilidad. |
 | `/cases` | Redirect | Redirige a `/casos-uso/gestion-procesos`. |
-| `/eventos/:slug` | Landing de evento | Landing independiente para eventos/webinars. El contenido sale de `src/content/eventos.ts`. |
 | `/legal/privacidad` | Politica de privacidad | Pagina legal de privacidad. |
 | `/legal/cookies` | Politica de cookies | Pagina legal de cookies alineada con consentimiento de tracking. |
 | `/legal/terminos` | Terminos y condiciones | Pagina legal de terminos de uso. |
@@ -79,17 +78,12 @@ VITE_LINKEDIN_PARTNER_ID=
 | `/legal/seguridad` | Seguridad de datos | Pagina de seguridad y cumplimiento. |
 | `/legal/reclamaciones` | Libro de reclamaciones | Formulario de reclamos/quejas con validacion local y envio dedicado a Bubble. |
 | `*` | Página no disponible | Pantalla 404 para rutas no existentes, incluyendo `/contacto`. |
-| `/docs/prep-reunion-oka-ciberseguridad` | Documento interno | Vista interna para preparacion de reunion/ciberseguridad. |
-| `/hito2/anexos` | Anexos Hito 2 | Hub de anexos internos. |
-| `/hito2/anexos/onboarding/anexo-1` | Anexo onboarding 1 | Estructura estandar de carpeta de onboarding. |
-| `/hito2/anexos/onboarding/anexo-2` | Anexo onboarding 2 | Documento escaneado y texto OCR. |
-| `/hito2/anexos/onboarding/anexo-3` | Anexo onboarding 3 | Output estructurado por IA en JSON. |
-| `/hito2/anexos/onboarding/anexo-4` | Anexo onboarding 4 | Pantalla de revision documental con QA y flags. |
-| `/hito2/anexos/onboarding/anexo-5` | Anexo onboarding 5 | Pipeline completo de onboarding. |
-| `/gentle-waves` | Vista visual interna | Playground visual/fondo. |
-| `/canyon-flows` | Vista visual interna | Playground visual/fondo. |
-| `/flow-pattern` | Vista visual interna | Playground visual/fondo. |
-| `/test/antigravity` | Test visual | Pantalla de prueba de animacion/hero. |
+
+## Recursos fuera de la publicación
+
+La plantilla de testimonios se conserva en `src/pages/TestimoniosPage.tsx`. El webinar se conserva en `src/pages/eventos/`, `src/content/eventos.ts` y `templates/webinar/imgs-webinar/`. El router y el generador no publican estas plantillas. Antes de reutilizar un evento, revisar su fecha, el cierre de inscripciones, los permisos de imagen, el consentimiento para analítica y los recursos que necesita la nueva página.
+
+Los documentos internos quedan fuera del proyecto web. No añadirlos al directorio `public` ni importarlos desde el código del cliente.
 
 ## Formularios
 
@@ -104,7 +98,6 @@ Todos los formularios usan `VITE_BUBBLE_WEBHOOK_URL`. Bubble distingue cada orig
 | Caso de uso Gestion de Tiempo y Facturacion | `LeadCaptureSection` | `origen: "formulario-caso-tally"` |
 | Diagnostico Legal Ops - inicio | `src/pages/DiagnosticoLegalOpsPageGateStart.tsx` | `origen: "Diagnóstico-inicio"` |
 | Diagnostico Legal Ops - resultado final | `src/pages/DiagnosticoLegalOpsPageGateStart.tsx` | `origen: "diagnostico-legal-ops"` |
-| Registro de eventos | `src/pages/eventos/EventPage.tsx` | `origen: "registro-evento"` |
 | Libro de reclamaciones | `src/pages/legal/ReclamacionesPage.tsx` | `origen: "libro-reclamaciones"` |
 
 ## Estructura principal
@@ -150,7 +143,7 @@ scripts/
 ## Tracking y cookies
 
 - Google Analytics y Google Ads se cargan solo si el usuario acepta cookies analiticas.
-- LinkedIn Insight Tag se activa solo en paginas de eventos y solo con consentimiento analitico.
+- LinkedIn Insight Tag queda inactivo mientras no se publiquen eventos.
 - `index.html` no debe inyectar scripts de tracking directamente.
 - La configuracion vive en `src/tracking/config.ts` y la carga runtime en `src/tracking/tracking.ts`.
 
@@ -168,9 +161,12 @@ scripts/
 ```bash
 pnpm lint
 pnpm build
+pnpm check:site
 ```
 
-Revisar tambien:
+La prueba `pnpm check:site` comprueba la carpeta `dist`, las canónicas, la exclusión de material retirado, el sitemap y los destinos de las redirecciones. No envía formularios.
+
+Revisar también
 
 - Variable `VITE_BUBBLE_WEBHOOK_URL` configurada en Vercel.
 - Variable opcional `VITE_WEBHOOK_URL` configurada solo si se necesita duplicar envios a un webhook de prueba.

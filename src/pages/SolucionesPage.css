@@ -1,0 +1,106 @@
+.frosted-glass.soluciones-page {
+  padding: clamp(var(--spacing-sm), 4vw, var(--spacing-2xl));
+  background-color: rgba(255, 255, 255, 0.92);
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .frosted-glass.soluciones-page {
+  background-color: rgba(27, 27, 27, 0.92);
+}
+
+.soluciones-page .internal-page-title {
+  margin-bottom: var(--spacing-md);
+  text-wrap: balance;
+}
+
+.soluciones-page__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: var(--spacing-sm) 5%;
+  align-items: center;
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid var(--gray-light);
+}
+
+.soluciones-page__row:last-child {
+  padding-bottom: 0;
+}
+
+.soluciones-page .soluciones-page__row h2 {
+  margin: 0 0 var(--spacing-xs);
+  font-size: var(--fs-24);
+  text-wrap: balance;
+}
+
+.soluciones-page .soluciones-page__row p {
+  max-width: 70ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.soluciones-page__row a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  line-height: 1.5;
+  border-radius: var(--radius-md);
+}
+
+.soluciones-page__row a:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.soluciones-page .soluciones-page__link {
+  gap: var(--spacing-sm);
+  color: var(--navy);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-theme="dark"] .soluciones-page .soluciones-page__link {
+  color: var(--accent-light);
+}
+
+[data-theme="dark"] .soluciones-page .soluciones-page__link:hover {
+  color: var(--white);
+}
+
+.soluciones-page .soluciones-page__link:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+.soluciones-page__link img {
+  flex: none;
+  padding: 0.25rem;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+}
+
+.soluciones-page__link strong {
+  display: block;
+  font-size: var(--fs-20);
+}
+
+.soluciones-page .soluciones-page__row .soluciones-page__contact {
+  padding: 0.75rem var(--spacing-md);
+  background-color: var(--navy);
+  color: var(--very-light-blue);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.soluciones-page .soluciones-page__row .soluciones-page__contact:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 56rem) {
+  .soluciones-page__row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--spacing-md);
+  }
+}

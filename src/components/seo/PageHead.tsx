@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import {
   defaultOgImage,
   getSeoRoute,
+  lastModified,
   siteUrl,
   toAbsoluteAsset,
   toAbsoluteUrl,
@@ -41,8 +42,25 @@ export const PageHead = ({
   const fullUrl = seoCanonicalUrl ? toAbsoluteUrl(seoCanonicalUrl) : siteUrl;
   const ogImageUrl = toAbsoluteAsset(seoOgImage);
 
+  const website = { '@type': 'WebSite', name: 'Binder', url: siteUrl, inLanguage: 'es-PE' };
+  const webPage = routeMetadata && {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: routeMetadata.h1,
+    headline: routeMetadata.h1,
+    description: seoDescription,
+    url: fullUrl,
+    inLanguage: 'es-PE',
+    dateModified: seoModifiedTime ?? lastModified,
+    isPartOf: website,
+  };
+
   return (
     <Helmet>
+      {webPage && <script type="application/ld+json">{JSON.stringify(webPage)}</script>}
+      {seoCanonicalUrl === '/' && (
+        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', ...website })}</script>
+      )}
       <title>{seoTitle}</title>
       <meta name="description" content={seoDescription} />
       {seoCanonicalUrl && <link rel="canonical" href={fullUrl} />}
